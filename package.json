@@ -52,6 +52,7 @@
   "files": [
     "dist",
     "README.md",
+    "DEVELOPERS.md",
     "CHANGELOG.md",
     "LICENSE"
   ],
