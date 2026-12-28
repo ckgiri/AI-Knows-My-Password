@@ -1,0 +1,89 @@
+{
+  "name": "ai-knows-my-password",
+  "version": "1.0.0",
+  "description": "Find and remove passwords, API keys and tokens saved by Claude Code, Codex, Cursor and Gemini. Checks settings, saved commands, tool servers and chats. Zero dependencies.",
+  "keywords": [
+    "secrets",
+    "secret-scanner",
+    "secret-scanning",
+    "password",
+    "api-key",
+    "token",
+    "leak",
+    "credentials",
+    "security",
+    "claude",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini",
+    "gemini-cli",
+    "ai",
+    "ai-agents",
+    "mcp",
+    "pre-commit",
+    "cli"
+  ],
+  "homepage": "https://ckgiri.github.io/AI-Knows-My-Password/",
+  "bugs": {
+    "url": "https://github.com/ckgiri/AI-Knows-My-Password/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/AI-Knows-My-Password.git"
+  },
+  "funding": "https://github.com/sponsors/ckgiri",
+  "license": "MIT",
+  "author": "CK Giri",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "ai-knows-my-password": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json",
+    "build:page": "node scripts/build-page.mjs",
+    "build:program": "node scripts/build-program.mjs",
+    "typecheck": "tsc -p tsconfig.extra.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test",
+    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-include=\"dist/**\" --test-coverage-lines=95 --test-coverage-branches=85 --test-coverage-functions=90",
+    "check:package": "npm run build && publint --strict && attw --pack . --profile esm-only",
+    "check": "npm run lint && npm run format:check && npm run typecheck && node scripts/build-page.mjs --check && npm run test:coverage && npm run check:package",
+    "prepublishOnly": "npm run check"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "publint": "^0.3.25",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

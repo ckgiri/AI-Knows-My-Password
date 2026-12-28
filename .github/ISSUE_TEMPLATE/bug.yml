@@ -1,0 +1,26 @@
+name: 🐛 Bug report
+description: A missed secret, a false alarm, or a crash
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: '**Never paste a real password or key.** Change its letters and digits first.'
+  - type: textarea
+    id: text
+    attributes:
+      label: The smallest text that shows the problem, with a made-up key
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did the tool report, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: AI coding tool, and the versions of ai-knows-my-password, Node and your system
+      placeholder: Claude Code, 1.0.0, Node 24, Windows 11
+    validations:
+      required: true

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src '{{SCRIPT_HASH}}'; style-src '{{STYLE_HASH}}'; base-uri 'none'; form-action 'none'"
+    />
+    <title>AI Knows My Password: check your computer</title>
+    <meta
+      name="description"
+      content="Claude Code, Codex, Cursor and Gemini save passwords and keys on your computer. Find them and remove them. Nothing to install, and nothing is uploaded."
+    />
+    <meta property="og:title" content="AI Knows My Password" />
+    <meta property="og:description" content="Find and remove passwords saved by AI coding tools." />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/ckgiri/AI-Knows-My-Password/main/assets/social-preview.png"
+    />
+    <style>{{STYLE}}</style>
+  </head>
+  <body>
+    <main>
+      <h1>AI Knows <span>My Password</span></h1>
+      <p class="lead">
+        AI coding tools save your commands, settings and chats on your computer. Your passwords are often in there too.
+        Check yours in one minute.
+      </p>
+      <p id="phone" hidden>
+        <strong>Please open this page on your computer.</strong> Phones cannot check these folders.
+      </p>
+
+      <section aria-labelledby="check">
+        <h2 id="check">Check now, without installing anything</h2>
+        <fieldset>
+          <legend>Which AI tool do you use?</legend>
+          <label><input type="radio" name="tool" value=".claude" checked /> Claude Code</label>
+          <label><input type="radio" name="tool" value=".codex" /> Codex</label>
+          <label><input type="radio" name="tool" value=".cursor" /> Cursor</label>
+          <label><input type="radio" name="tool" value=".gemini" /> Gemini</label>
+        </fieldset>
+        <div class="copy"><code id="path"></code><button type="button" id="copy" class="small">Copy</button></div>
+        <ol id="steps"></ol>
+        <button type="button" id="choose">Choose the folder</button>
+        <input type="file" id="picker" webkitdirectory multiple hidden />
+        <p class="note">
+          Your browser may ask if you want to "upload" the files. They stay on your computer. This page has a rule that
+          stops it from sending anything. You can also turn off your internet first.
+        </p>
+        <p class="note">You can also choose the folder of a project you work on.</p>
+      </section>
+
+      <p id="status" role="status"></p>
+      <section id="results" tabindex="-1" aria-live="polite"></section>
+
+      <section aria-labelledby="clean">
+        <h2 id="clean">Check everything and clean up</h2>
+        <p>
+          The free program checks all four tools at once. It asks before it removes anything, and it sends nothing over
+          the internet.
+        </p>
+        <div data-system="windows">
+          <h3>Windows</h3>
+          <p>
+            <a
+              class="button"
+              href="https://github.com/ckgiri/AI-Knows-My-Password/releases/latest/download/AI-Knows-My-Password-Windows-x64.exe"
+              >Download for Windows</a
+            >
+          </p>
+          <ol>
+            <li>Open the downloaded file.</li>
+            <li>
+              Windows may say "Windows protected your PC", because the program is new and has no paid signature. Click
+              "More info", then "Run anyway".
+            </li>
+            <li>Answer the questions with yes or no.</li>
+          </ol>
+        </div>
+        <div data-system="mac">
+          <h3>Mac</h3>
+          <ol>
+            <li>Press Command + Space, type "Terminal" and press Enter.</li>
+            <li>Paste this line and press Enter:</li>
+          </ol>
+          <pre><code>curl -fsSL https://raw.githubusercontent.com/ckgiri/AI-Knows-My-Password/main/check.sh | sh</code></pre>
+          <p>It downloads the program, starts it, and deletes it when you are done.</p>
+        </div>
+        <div data-system="linux">
+          <h3>Linux</h3>
+          <p>Open a terminal and paste this line:</p>
+          <pre><code>curl -fsSL https://raw.githubusercontent.com/ckgiri/AI-Knows-My-Password/main/check.sh | sh</code></pre>
+        </div>
+        <button type="button" id="all" class="small">Show other systems</button>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Free and open source: <a href="https://github.com/ckgiri/AI-Knows-My-Password">see the code on GitHub</a>. An
+        independent project, not made or approved by Anthropic, OpenAI, Cursor or Google.
+      </p>
+    </footer>
+    <script type="module">{{SCRIPT}}</script>
+  </body>
+</html>

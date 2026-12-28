@@ -1,0 +1,79 @@
+name: Release
+
+# Push a tag like v1.0.0 to build the programs and create the release. See CONTRIBUTING.md.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  program:
+    name: Program for ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest, macos-15-intel, ubuntu-latest, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - name: Tag matches package.json
+        shell: bash
+        run: test "${GITHUB_REF_NAME}" = "v$(node -p "require('./package.json').version")"
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:program
+      - name: The program starts
+        shell: bash
+        run: |
+          program="$(ls build/AI-Knows-My-Password-* | grep -v sha256)"
+          test "v$("$program" --version)" = "$GITHUB_REF_NAME"
+          "$program" --project
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}
+          path: build/AI-Knows-My-Password-*
+          if-no-files-found: error
+
+  release:
+    needs: program
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the GitHub release
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          merge-multiple: true
+      - run: gh release create "$GITHUB_REF_NAME" files/* --generate-notes --verify-tag --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  # An extra for developers. The programs and the web page do not need it.
+  npm:
+    needs: program
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm provenance / trusted publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - name: Publish, unless this version is already on npm (prepublishOnly runs all checks)
+        run: |
+          if npm view "ai-knows-my-password@${GITHUB_REF_NAME#v}" version >/dev/null 2>&1; then
+            echo "Already on npm."
+          else
+            npm publish --provenance
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

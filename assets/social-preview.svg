@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="AI Knows My Password">
+<rect width="1280" height="640" rx="0" fill="#14161f"/>
+<g transform="translate(70 260)">
+<text y="0" font-size="88" font-weight="800" fill="#fff">AI Knows</text>
+<text y="98" font-size="88" font-weight="800" fill="#ffb454">My Password</text>
+<text y="170" font-size="27" fill="#b9bfd3">Find and remove passwords and keys saved by</text>
+<text y="208" font-size="27" fill="#b9bfd3">Claude Code, Codex, Cursor and Gemini</text>
+</g>
+<g transform="translate(810 200)">
+<rect width="400" height="200" rx="18" fill="#222636" stroke="#3a4058" stroke-width="2"/>
+<path d="M60 199 L60 232 L100 199Z" fill="#222636"/><path d="M60 201 L60 232 L100 201" fill="none" stroke="#3a4058" stroke-width="2"/>
+<text x="28" y="50" font-size="24" fill="#e7e9f3">Your password is</text>
+<rect x="28" y="70" width="344" height="52" rx="10" fill="#14161f"/>
+<g fill="#ffb454"><circle cx="58" cy="96" r="8"/><circle cx="86" cy="96" r="8"/><circle cx="114" cy="96" r="8"/><circle cx="142" cy="96" r="8"/><circle cx="170" cy="96" r="8"/><circle cx="198" cy="96" r="8"/><circle cx="226" cy="96" r="8"/><circle cx="254" cy="96" r="8"/></g>
+<text x="28" y="164" font-size="22" fill="#8f97b3">Saved in settings.local.json</text>
+</g>
+</svg>

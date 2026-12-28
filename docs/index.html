@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-FcLU3AsbikpotgexvOBY33ErLFlfPj4WH7KqSblC2yc='; style-src 'sha256-LOm4ZmY5h8x9XDBQUNx/MV5f+UmCV7a3SFS5q+gaFuA='; base-uri 'none'; form-action 'none'"
+    />
+    <title>AI Knows My Password: check your computer</title>
+    <meta
+      name="description"
+      content="Claude Code, Codex, Cursor and Gemini save passwords and keys on your computer. Find them and remove them. Nothing to install, and nothing is uploaded."
+    />
+    <meta property="og:title" content="AI Knows My Password" />
+    <meta property="og:description" content="Find and remove passwords saved by AI coding tools." />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/ckgiri/AI-Knows-My-Password/main/assets/social-preview.png"
+    />
+    <style>:root {
+  color-scheme: dark;
+  --back: #14161f;
+  --box: #222636;
+  --line: #3a4058;
+  --text: #e7e9f3;
+  --soft: #b0b7cf;
+  --main: #ffb454;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--back);
+  color: var(--text);
+  font:
+    18px/1.6 system-ui,
+    'Segoe UI',
+    sans-serif;
+}
+main,
+footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+h1 {
+  font-size: clamp(36px, 8vw, 60px);
+  line-height: 1.1;
+  margin: 56px 0 16px;
+  letter-spacing: -0.02em;
+}
+h1 span {
+  color: var(--main);
+  display: block;
+}
+h2 {
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+h3 {
+  margin: 24px 0 8px;
+}
+p {
+  margin: 0 0 16px;
+}
+a {
+  color: var(--main);
+}
+.lead {
+  font-size: 20px;
+  color: var(--soft);
+}
+section {
+  background: var(--box);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  margin: 28px 0;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+label {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+label:has(:checked) {
+  border-color: var(--main);
+}
+input {
+  accent-color: var(--main);
+}
+.copy {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 12px;
+}
+.copy code,
+pre {
+  flex: 1;
+  min-width: 0;
+  background: var(--back);
+  border-radius: 10px;
+  padding: 10px 14px;
+  overflow-x: auto;
+  margin: 0;
+}
+pre {
+  margin-bottom: 16px;
+}
+code {
+  font:
+    15px/1.5 ui-monospace,
+    Consolas,
+    monospace;
+}
+button,
+.button {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 22px;
+  background: var(--main);
+  color: #14161f;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button.small {
+  background: none;
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  font-weight: 400;
+  font-size: 16px;
+}
+:focus-visible {
+  outline: 3px solid #8ab4ff;
+  outline-offset: 2px;
+}
+#results:focus {
+  outline: none;
+}
+#results:empty {
+  display: none;
+}
+.note {
+  font-size: 16px;
+  color: var(--soft);
+  margin: 14px 0 0;
+}
+.good {
+  color: #7ee2a0;
+}
+.bad {
+  color: var(--main);
+}
+.keys {
+  list-style: none;
+  padding: 0;
+}
+.keys li {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+}
+.where {
+  font-size: 15px;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+footer {
+  color: var(--soft);
+  font-size: 16px;
+  padding-bottom: 48px;
+}
+</style>
+  </head>
+  <body>
+    <main>
+      <h1>AI Knows <span>My Password</span></h1>
+      <p class="lead">
+        AI coding tools save your commands, settings and chats on your computer. Your passwords are often in there too.
+        Check yours in one minute.
+      </p>
+      <p id="phone" hidden>
+        <strong>Please open this page on your computer.</strong> Phones cannot check these folders.
+      </p>
+
+      <section aria-labelledby="check">
+        <h2 id="check">Check now, without installing anything</h2>
+        <fieldset>
+          <legend>Which AI tool do you use?</legend>
+          <label><input type="radio" name="tool" value=".claude" checked /> Claude Code</label>
+          <label><input type="radio" name="tool" value=".codex" /> Codex</label>
+          <label><input type="radio" name="tool" value=".cursor" /> Cursor</label>
+          <label><input type="radio" name="tool" value=".gemini" /> Gemini</label>
+        </fieldset>
+        <div class="copy"><code id="path"></code><button type="button" id="copy" class="small">Copy</button></div>
+        <ol id="steps"></ol>
+        <button type="button" id="choose">Choose the folder</button>
+        <input type="file" id="picker" webkitdirectory multiple hidden />
+        <p class="note">
+          Your browser may ask if you want to "upload" the files. They stay on your computer. This page has a rule that
+          stops it from sending anything. You can also turn off your internet first.
+        </p>
+        <p class="note">You can also choose the folder of a project you work on.</p>
+      </section>
+
+      <p id="status" role="status"></p>
+      <section id="results" tabindex="-1" aria-live="polite"></section>
+
+      <section aria-labelledby="clean">
+        <h2 id="clean">Check everything and clean up</h2>
+        <p>
+          The free program checks all four tools at once. It asks before it removes anything, and it sends nothing over
+          the internet.
+        </p>
+        <div data-system="windows">
+          <h3>Windows</h3>
+          <p>
+            <a
+              class="button"
+              href="https://github.com/ckgiri/AI-Knows-My-Password/releases/latest/download/AI-Knows-My-Password-Windows-x64.exe"
+              >Download for Windows</a
+            >
+          </p>
+          <ol>
+            <li>Open the downloaded file.</li>
+            <li>
+              Windows may say "Windows protected your PC", because the program is new and has no paid signature. Click
+              "More info", then "Run anyway".
+            </li>
+            <li>Answer the questions with yes or no.</li>
+          </ol>
+        </div>
+        <div data-system="mac">
+          <h3>Mac</h3>
+          <ol>
+            <li>Press Command + Space, type "Terminal" and press Enter.</li>
+            <li>Paste this line and press Enter:</li>
+          </ol>
+          <pre><code>curl -fsSL https://raw.githubusercontent.com/ckgiri/AI-Knows-My-Password/main/check.sh | sh</code></pre>
+          <p>It downloads the program, starts it, and deletes it when you are done.</p>
+        </div>
+        <div data-system="linux">
+          <h3>Linux</h3>
+          <p>Open a terminal and paste this line:</p>
+          <pre><code>curl -fsSL https://raw.githubusercontent.com/ckgiri/AI-Knows-My-Password/main/check.sh | sh</code></pre>
+        </div>
+        <button type="button" id="all" class="small">Show other systems</button>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Free and open source: <a href="https://github.com/ckgiri/AI-Knows-My-Password">see the code on GitHub</a>. An
+        independent project, not made or approved by Anthropic, OpenAI, Cursor or Google.
+      </p>
+    </footer>
+    <script type="module">var l=(e,n,t,r,s)=>({id:e,name:n,hints:t,pattern:r,...s?{replaceAt:s}:{}}),T=[l("anthropic-key","Anthropic key",["sk-ant-"],/sk-ant-[A-Za-z0-9_-]{32,}/g,"https://console.anthropic.com/settings/keys"),l("openai-key","OpenAI key",["sk-proj-","sk-svcacct-","sk-admin-","T3BlbkFJ"],/sk-(?:(?:proj|svcacct|admin)-[A-Za-z0-9_-]{32,}|[A-Za-z0-9]{20}T3BlbkFJ[A-Za-z0-9]{20})/g,"https://platform.openai.com/api-keys"),l("openrouter-key","OpenRouter key",["sk-or-v1-"],/sk-or-v1-[a-f0-9]{64}/g,"https://openrouter.ai/settings/keys"),l("github-token","GitHub token",["ghp_","gho_","ghu_","ghs_","ghr_","github_pat_"],/gh[pousr]_[A-Za-z0-9]{36,255}|github_pat_[A-Za-z0-9_]{60,255}/g,"https://github.com/settings/tokens"),l("gitlab-token","GitLab token",["glpat-"],/glpat-[A-Za-z0-9_-]{20,}(?:\.[a-z0-9.]{2,})?/g,"https://gitlab.com/-/user_settings/personal_access_tokens"),l("aws-key-id","AWS access key ID",["AKIA","ASIA"],/A[KS]IA[A-Z2-7]{16}/g,"https://console.aws.amazon.com/iam/home#/security_credentials"),l("google-key","Google API key",["AIza"],/AIza[A-Za-z0-9_-]{35}/g,"https://console.cloud.google.com/apis/credentials"),l("google-client-secret","Google client secret",["GOCSPX-"],/GOCSPX-[A-Za-z0-9_-]{28}/g,"https://console.cloud.google.com/apis/credentials"),l("slack-token","Slack token",["xoxb-","xoxp-","xoxa-","xoxr-","xoxs-","xapp-"],/x(?:ox[bpars]|app)-[A-Za-z0-9-]{20,}/g,"https://api.slack.com/apps"),l("slack-webhook","Slack webhook",["hooks.slack.com/services/"],/hooks\.slack\.com\/services\/T[A-Za-z0-9]+\/B[A-Za-z0-9]+\/[A-Za-z0-9]{20,}/g,"https://api.slack.com/apps"),l("discord-webhook","Discord webhook",["/api/webhooks/"],/\/api\/webhooks\/\d{17,20}\/[A-Za-z0-9_-]{60,}/g),l("stripe-key","Stripe key",["sk_live_","rk_live_","sk_test_","rk_test_","whsec_"],/(?:[rs]k_(?:live|test)_[A-Za-z0-9]{20,}|whsec_[A-Za-z0-9]{32,})/g,"https://dashboard.stripe.com/apikeys"),l("npm-token","npm token",["npm_"],/npm_[A-Za-z0-9]{36}/g,"https://www.npmjs.com/settings/~/tokens"),l("pypi-token","PyPI token",["pypi-AgE"],/pypi-AgE[A-Za-z0-9_-]{50,}/g,"https://pypi.org/manage/account/token/"),l("huggingface-token","Hugging Face token",["hf_"],/hf_[A-Za-z0-9]{34,}/g,"https://huggingface.co/settings/tokens"),l("groq-key","Groq key",["gsk_"],/gsk_[A-Za-z0-9]{48,}/g,"https://console.groq.com/keys"),l("xai-key","xAI key",["xai-"],/xai-[A-Za-z0-9]{70,}/g,"https://console.x.ai"),l("replicate-token","Replicate token",["r8_"],/r8_[A-Za-z0-9]{37}/g,"https://replicate.com/account/api-tokens"),l("sendgrid-key","SendGrid key",["SG."],/SG\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{43}/g,"https://app.sendgrid.com/settings/api_keys"),l("shopify-token","Shopify token",["shpat_","shpca_","shppa_","shpss_"],/shp(?:at|ca|pa|ss)_[a-fA-F0-9]{32}/g),l("digitalocean-token","DigitalOcean token",["dop_v1_","doo_v1_","dor_v1_"],/do[por]_v1_[a-f0-9]{64}/g,"https://cloud.digitalocean.com/account/api/tokens"),l("docker-token","Docker token",["dckr_pat_"],/dckr_pat_[A-Za-z0-9_-]{27,}/g,"https://app.docker.com/settings/personal-access-tokens"),l("supabase-token","Supabase token",["sbp_","sb_secret_"],/sbp_[a-f0-9]{40}|sb_secret_[A-Za-z0-9_-]{30,}/g,"https://supabase.com/dashboard/account/tokens"),l("linear-key","Linear key",["lin_api_"],/lin_api_[A-Za-z0-9]{40}/g,"https://linear.app/settings/account/security"),l("notion-token","Notion token",["ntn_"],/ntn_[A-Za-z0-9]{43,}/g,"https://www.notion.so/profile/integrations"),l("postman-key","Postman key",["PMAK-"],/PMAK-[a-f0-9]{24}-[a-f0-9]{34}/g),l("telegram-token","Telegram bot token",[":AA"],/:AA[A-Za-z0-9_-]{33}(?![A-Za-z0-9_-])/g),l("private-key","Private key",["-----BEGIN "],/-----BEGIN (?:[A-Z]+ )*PRIVATE KEY(?: BLOCK)?-----(?:(?!-----)[A-Za-z0-9+/=\s\\nr:,.-]){100,8000}-----END (?:[A-Z]+ )*PRIVATE KEY(?: BLOCK)?-----/g),l("url-password","Password in a web address",["://"],/:\/\/[^\s:/@"'\\<>]{0,64}:([^\s/@"'\\<>]{3,200})@[\w.-]+/dg)],_="pass(?:word|wd|phrase|code)?|pwd|pw|secret|token|api[_-]?key|access[_-]?key|secret[_-]?key|private[_-]?key|auth[_-]?key|credentials?",K=new RegExp(`(?:^|[_.-]|(?<=[a-z0-9]))(?:${_})$`,"i"),y=`(?:"([^"\\n]{4,})"|'([^'\\n]{4,})'|([^\\s"'\`;|&<>\\\\]{4,}))`,N=[{id:"bearer-token",name:"Login token",pattern:/\bBearer\s+()()([A-Za-z0-9._~+/=-]{12,})/dgi},{id:"basic-login",name:"Login and password",pattern:/\bBasic\s+()()([A-Za-z0-9+/]{8,}={0,2})/dg},{id:"header-key",name:"Key in a header",pattern:/\b(?:x-api-key|api-key|x-auth-token|private-token)\s*:\s*()()([^\s"'\\]{8,})/dgi},{id:"curl-login",name:"Password in a curl command",pattern:/\bcurl\b[^\n|;]{0,500}?\s(?:-u|--user)[\s=]*["']?[^\s:"']+:()()([^\s"'\\]{3,})/dg},{id:"ssh-password",name:"SSH password",pattern:new RegExp(`\\bsshpass\\s+-p\\s*${y}`,"dg")},{id:"database-password",name:"Database password",pattern:new RegExp(`\\b(?:mysql|mysqldump|mysqladmin|mariadb)\\b[^\\n|;]{0,300}?\\s-p${y}`,"dg")},{id:"command-password",name:"Password or key in a command",pattern:new RegExp(`(?:^|\\s)--?(?:[a-z0-9-]{0,40}-)?(?:${_})(?:\\s+|=)${y}`,"dgi")},{id:"named-secret",name:"Password or key",pattern:new RegExp(`(?<![A-Za-z0-9_.$-])\\$?(?:env:)?["']?([A-Za-z0-9_.-]{0,60}?(?:${_}))["']?\\s*(?:=|:(?!:))\\s*${y}`,"dgi")}],B=/example|placeholder|your[_-]|[_-]here$|change[_-]?me|dummy|redacted|removed|\bfake|^(?:x+|\*+|\.+|0+|test|string|none|null|undefined|true|false|password|passwd|pass|secret|token|value|foobar|required|optional)$|x{6,}|\*{3,}|\.{3}|\u2026|1234567890|abcdefgh/i;function S(e){let n=e.trim();return n.length<3||/[$%]\{|\{\{|^\$|\$\(|^%\w+%$|^`|^<|^\[|^\{|^@|^!/.test(n)||/^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+$/.test(n)||/^(?:process\.env|import\.meta|os\.environ|os\.getenv|getenv|env[.(]|secrets\.)/i.test(n)||/^(?:~|\.{1,2})?(?:\/[A-Za-z0-9_.-]+){2,}$/.test(n)||/^[*:]+\)?$/.test(n)||B.test(n)}function h(e){return e!=="PWD"&&e!=="OLDPWD"&&K.test(e)}var P=e=>e>=48&&e<=57||e>=65&&e<=90||e>=97&&e<=122||e===95;function W(e,n){return n===0||!P(e.charCodeAt(n-1))?!0:n>1&&e[n-2]==="\\"&&"nrt".includes(e[n-1])}var q=/[@.](?:example\.(?:com|org|net)|example|test|invalid|localhost)\.?$/i,D=/@(?:localhost|127\.[\d.]+|0\.0\.0\.0|host|hostname|db|database|postgres|mysql|redis|mongo|mongodb|server|proxy)(?![\w.-])/i,F=(e,n)=>(e.charCodeAt(n)<<8|e.charCodeAt(n+1))&65535,v=[];for(let e of T.flatMap(n=>n.hints))for(let n of[0,1])(v[F(e,n)]??=[]).push({hint:e,at:n});var U=Uint8Array.from({length:65536},(e,n)=>v[n]?1:0);function V(e){let n=new Set;for(let t=0;t<e.length-1;t+=2){let r=F(e,t);if(U[r]!==0)for(let{hint:s,at:i}of v[r])t>=i&&e.startsWith(s,t-i)&&n.add(s)}return n}function R(e,n){let t=[],r=V(e);for(let s of T)if(s.hints.some(i=>r.has(i)))for(let i of e.matchAll(s.pattern)){let a=i.index,o=i[0];if(s.id==="url-password"){if(o=i[1],a=i.indices[1][0],/^(?:user|admin|root|postgres|guest|pass\w{0,4}|pwd|token|key|secret|port|\d{2,5})$/i.test(o)||n&&(D.test(i[0])||q.test(i[0])))continue}else if(s.id==="telegram-token"){let c=/\d{8,10}$/.exec(e.slice(Math.max(0,a-10),a));if(!c)continue;a-=c[0].length,o=c[0]+o}else if(s.id!=="slack-webhook"&&s.id!=="discord-webhook"&&s.id!=="private-key"&&(!W(e,a)||P(e.charCodeAt(a+o.length))))continue;S(o)||s.id!=="url-password"&&new Set(o).size<10||t.push($(s,o,a,s.hints))}return t}function $(e,n,t,r){let s=e.id==="url-password"?void 0:r?.find(a=>n.startsWith(a)),i=e.id==="private-key"?"":s?`${s}...${n.slice(-4)}`:"********";return{id:e.id,name:e.name,masked:i,...e.replaceAt?{replaceAt:e.replaceAt}:{},start:t,end:t+n.length}}function X(e){let n=[];for(let t of N)for(let r of e.matchAll(t.pattern)){let s=t.id==="named-secret";if(s&&!h(r[1]))continue;let i=s?2:1,a=[i,i+1,i+2].find(f=>r[f]);if(!a)continue;let o=r[a],c=r.indices[a][0];a===i+2&&(o=o.replace(/(?::\*|\*)?\)$/,"").replace(/[,;]+$/,"")),!(o.length<4||S(o))&&(s&&(/\s/.test(o)||o.length<6||/^[\w.]+\(/.test(o))||s&&/^[A-Za-z]+$/.test(o)&&o.length<16&&!/=/.test(r[0])||t.id==="basic-login"&&!/^[\x20-\x7e]+:[\x20-\x7e]+$/.test(Y(o))||n.push($(t,o,c)))}return n}function Y(e){try{return atob(e)}catch{return""}}function j(e){let n=[];for(let t of e)n.some(r=>t.start<r.end&&r.start<t.end)||n.push(t);return n.sort((t,r)=>t.start-r.start)}function b(e){return j([...R(e,!1),...X(e)])}function x(e){return j(R(e,!0))}function C(e){if(!(e.length<4||S(e)))return $({id:"named-secret",name:"Password or key"},e,0)}var d=(e,n,t)=>({pattern:e,file:{tool:n,type:t}}),Q=[d(/(?:^|\/)\.claude\/settings[^/]*\.json$/,"Claude Code","settings"),d(/(?:^|\/)\.mcp\.json$/,"Claude Code","servers"),d(/(?:^|\/)\.claude\.json$/,"Claude Code","state"),d(/(?:^|\/)\.claude\/(?:commands|agents|skills|rules|output-styles)\/.+\.md$/,"Claude Code","instructions"),d(/(?:^|\/)CLAUDE(?:\.local)?\.md$/,"Claude Code","instructions"),d(/(?:^|\/)\.claude\/projects\/.+\.(?:jsonl|txt|json)$/,"Claude Code","chat"),d(/(?:^|\/)\.claude\/(?:history\.jsonl|paste-cache\/.+)$/,"Claude Code","chat"),d(/(?:^|\/)\.codex\/(?:[^/]+\.)?config\.toml$/,"Codex","toml"),d(/(?:^|\/)\.codex\/rules\/[^/]+\.rules$/,"Codex","rules"),d(/(?:^|\/)\.codex\/(?:AGENTS\.md|(?:prompts|skills)\/.+\.md)$/,"Codex","instructions"),d(/(?:^|\/)\.codex\/(?:history\.jsonl|(?:archived_)?sessions\/.+\.jsonl)$/,"Codex","chat"),d(/(?:^|\/)\.cursor\/mcp\.json$/,"Cursor","servers"),d(/(?:^|\/)\.cursor\/(?:cli|cli-config|permissions)\.json$/,"Cursor","settings"),d(/(?:^|\/)(?:\.cursorrules|\.cursor\/(?:rules|commands)\/.+\.mdc?)$/,"Cursor","instructions"),d(/(?:^|\/)\.cursor\/projects\/[^/]+\/agent-transcripts\/.+\.(?:jsonl|txt|json)$/,"Cursor","chat"),d(/(?:^|\/)\.gemini\/settings\.json$/,"Gemini","settings"),d(/(?:^|\/)\.gemini\/policies\/[^/]+\.toml$/,"Gemini","policy"),d(/(?:^|\/)(?:GEMINI\.md|\.gemini\/commands\/.+\.toml)$/,"Gemini","instructions"),d(/(?:^|\/)\.gemini\/tmp\/.+\/(?:chats\/.+\.jsonl?|logs\.json|shell_history)$/,"Gemini","chat"),d(/(?:^|\/)AGENTS(?:\.override)?\.md$/,"Several tools","instructions")];function A(e){let n=e.replaceAll("\\","/");return Q.find(t=>t.pattern.test(n))?.file}function I(e){let n=[],t=e.charCodeAt(0)===65279?1:0,r=()=>{throw new SyntaxError(`Not valid JSON at position ${t}`)},s=()=>{for(;;){for(;/\s/.test(e[t]??"");)t++;if(e.startsWith("//",t)){let o=e.indexOf(`
+`,t);t=o<0?e.length:o}else if(e.startsWith("/*",t)){let o=e.indexOf("*/",t+2);o<0&&r(),t=o+2}else return}},i=()=>{e[t]!=='"'&&r();let o=t++;for(;e[t]!=='"';)t>=e.length&&r(),t+=e[t]==="\\"?2:1;return t++,JSON.parse(e.slice(o,t))},a=(o,c)=>{s();let f=t;if(e[t]==='"'){let u=i();n.push({path:o,value:u,start:f,end:t,...c?{list:c,index:c.items.length}:{}}),c?.items.push({start:f,end:t,value:u});return}if(e[t]==="{"){for(t++,s();e[t]!=="}";s()){let u=i();s(),e[t++]!==":"&&r(),a([...o,u]),s(),e[t]===","?t++:e[t]!=="}"&&r()}t++}else if(e[t]==="["){t++;let u={items:[]};for(s();e[t]!=="]";s())a([...o,String(u.items.length)],u),s(),e[t]===","?u.items.at(-1).comma=++t:e[t]!=="]"&&r();t++}else{let u=/^[\w.+-]+/.exec(e.slice(t,t+40));if(!u)return r();t+=u[0].length}c?.items.push({start:f,end:t})};return a([]),s(),t<e.length&&r(),n}function ee(e){let n=1,t=0;return r=>{r<t&&([n,t]=[1,0]);for(let s=e.indexOf(`
+`,t);s>=0&&s<r;s=e.indexOf(`
+`,s+1))n++,t=s+1;return n}}var te=/(?:^|\/)(?:permissions\/allow|tools\/allowed|allowedTools|terminalAllowlist)\/\d+$/;function ne(e,n,t){let r=[];for(let s of t){let i=s.path.join("/"),a=s.path.includes("mcpServers"),o=te.test(i);if(n.type==="state"&&!a&&!o)continue;let c=b(s.value),f=s.path.at(-1)??"",u=s.list&&s.index?s.list.items[s.index-1]?.value:void 0,H=s.list?/^--?[\w-]+$/.test(u??"")&&h(u):h(f);if(!c.length&&H){let w=C(s.value);w&&(c=[w])}let G=o?"remove":a?"variable":void 0;for(let w of c)r.push([w,s.start,G,s])}return r}function se(e){let n=[],t=/#[^\n]*|"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|prefix_rule\s*\(|[()]/g,r=0,s=-1;for(let i of e.matchAll(t)){let a=i[0];if(a.endsWith("("))r++===0&&(s=a.startsWith("prefix_rule")?i.index:-1);else if(a===")"&&r>0&&--r===0&&s>=0){let o=i.index+1,c=e.slice(s,o);e[o]==="\r"&&o++,e[o]===`
+`&&o++,n.push({start:s,end:o,allow:!/decision\s*=\s*["'](?!allow["'])/.test(c)})}}return n}function oe(e){let n=[...e.matchAll(/^[ \t]*\[{1,2}[^\n]*\]{1,2}[ \t]*(?:#[^\n]*)?\r?$/gm)];return n.flatMap((t,r)=>{let s=t.index,i=n[r+1]?.index??e.length;if(!/^\s*\[\[\s*rule\s*\]\]/.test(t[0]))return[];let a=e.slice(s,i),o=!/"""|'''/.test(a);return[{start:s,end:i,allow:o&&/^\s*decision\s*=\s*["']allow["']/m.test(a)}]})}function re(e){let n=[],t=/["'](--?[\w-]+)["']\s*,\s*(["'])([^"'\n]{4,})\2/dg;for(let r of e.matchAll(t)){let s=h(r[1])?C(r[3]):void 0,i=r.indices[3][0];s&&n.push({...s,start:i,end:i+r[3].length})}return n}function ie(e,n){let t=ee(e),r=(i,a,o,c={})=>({finding:{tool:n.tool,type:n.type,id:i.id,name:i.name,masked:i.masked,...i.replaceAt?{replaceAt:i.replaceAt}:{},line:t(a),...o?{fix:o}:{}},at:a,secret:i,...c});if(n.type==="chat")return x(e).map(i=>r(i,i.start,"hide"));if(n.type==="settings"||n.type==="servers"||n.type==="state"){let i;try{i=I(e)}catch{}return i?ne(e,n,i).map(([a,o,c,f])=>r(a,o,c,{json:f})):(n.type==="state"?x(e):b(e)).map(a=>r(a,a.start,void 0))}let s=b(e);if(n.type==="rules"||n.type==="policy"){for(let a of re(e))s.some(o=>a.start<o.end&&o.start<a.end)||s.push(a);let i=n.type==="rules"?se(e):oe(e);return s.map(a=>{let o=i.find(c=>c.allow&&a.start>=c.start&&a.end<=c.end);return r(a,a.start,o?"remove":void 0,o?{block:o}:{})})}return s.map(i=>r(i,i.start,void 0))}function M(e,n,t=A(e)){return t?ie(n,t).map(r=>r.finding):[]}var ae=400*1024*1024,g=e=>document.getElementById(e),z=navigator.userAgent,L=/Windows/.test(z)?"windows":/Mac OS/.test(z)?"mac":"linux",ce={windows:["Copy this text.",'Click "Choose the folder". A window opens.','Paste the text in the "Folder" box and press Enter.'],mac:["Copy this text.",'Click "Choose the folder". A window opens.',"Press Command + Shift + G, paste the text and press Enter."],linux:["Copy this text.",'Click "Choose the folder". A window opens.',"Press Ctrl + L, paste the text and press Enter."]},k=g("picker"),Z=g("path"),O=g("status"),m=g("results"),p=(e,n="",t="")=>{let r=document.createElement(e);return n&&(r.textContent=n),t&&(r.className=t),r},E=(e,n)=>`${e} ${n}${e===1?"":"s"}`;function J(){let e=document.querySelector("input[name=tool]:checked")?.value??".claude";Z.textContent=L==="windows"?`%USERPROFILE%\\${e}`:`~/${e}`}function le(e,n,t){if(m.replaceChildren(),!n){m.append(p("h2","This folder has no files of an AI coding tool"),p("p","Choose the folder named .claude, .codex, .cursor or .gemini, or the folder of one of your projects."));return}if(!e.length)m.append(p("h2","Good news: nothing found","good"),p("p",`${E(n,"file")} checked in this folder.`));else{let r=new Map;for(let a of e){let o=a.masked.includes("...")?`${a.name} ${a.masked}`:`${a.name}\0${a.path}`;r.set(o,[...r.get(o)??[],a])}m.append(p("h2",r.size===1?"Found 1 password or key":`Found ${r.size} passwords or keys`,"bad"),p("p",`${E(n,"file")} checked. Made-up keys from tests look real too, so not every result has to be a problem.`));let s=p("ul","","keys");for(let a of r.values()){let o=a[0],c=p("li"),f=p("div","","key");if(f.append(p("strong",o.name),p("code",o.masked||"********")),o.replaceAt){let u=p("a","Change it");u.href=o.replaceAt,u.target="_blank",u.rel="noreferrer",f.append(u)}c.append(f,p("div",`${o.path}, line ${o.line}`,"where")),a.length>1&&c.append(p("div",`and ${E(a.length-1,"more place")}`,"where")),s.append(c)}let i=p("ol");i.append(p("li","Change each password or key. Somebody may already have seen it."),p("li","Then remove it from your computer with the free program below. A web page is not allowed to change these files.")),m.append(s,p("h3","What to do now"),i)}for(let r of t)m.append(p("p",`Not checked: ${r}`,"where"))}async function de(e){let n=e.filter(i=>A(i.webkitRelativePath)),t=[],r=[];m.replaceChildren();let s=0;for(let i of n){(s++%10===0||i.size>5e6)&&(O.textContent=`Checking file ${s} of ${n.length}...`,await new Promise(o=>setTimeout(o)));let a=i.webkitRelativePath;try{if(i.size>ae)throw new Error("larger than 400 MB");for(let o of M(a,await i.text()))t.push({...o,path:a})}catch(o){r.push(`${a} (${o instanceof Error?o.message:"not readable"})`)}}O.textContent="",le(t,n.length,r),m.focus()}for(let e of document.querySelectorAll("input[name=tool]"))e.addEventListener("change",J);for(let e of ce[L])g("steps").append(p("li",e));g("choose").addEventListener("click",()=>{k.value="",k.click()});k.addEventListener("change",()=>{de([...k.files??[]])});g("copy").addEventListener("click",()=>{navigator.clipboard.writeText(Z.textContent??"").then(()=>g("copy").textContent="Copied",()=>getSelection()?.selectAllChildren(Z)),setTimeout(()=>g("copy").textContent="Copy",2e3)});for(let e of document.querySelectorAll("[data-system]"))e.hidden=e.dataset.system!==L;g("all").addEventListener("click",()=>{for(let e of document.querySelectorAll("[data-system]"))e.hidden=!1;g("all").hidden=!0});(!("webkitdirectory"in k)||/Android|iPhone|iPad/.test(z))&&(g("phone").hidden=!1);J();</script>
+  </body>
+</html>
