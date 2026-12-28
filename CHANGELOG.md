@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-29)
+
+- The Linux program now starts on systems without the library `libatomic`, such as a plain Ubuntu.
+
 ## 1.0.0 (2026-12-29)
 
 First release.

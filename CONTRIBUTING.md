@@ -19,7 +19,7 @@ Thanks for helping. Small, focused pull requests are the easiest to review.
 - `src/cli-*.ts`: the command line, the file search and git. Only `cli*` files may import `node:*` modules.
 - `src/cli-guide.ts`: the questions for people who do not use commands.
 - `web/`: the web page. `npm run build:page` puts it into `docs/index.html`, which GitHub Pages shows.
-- `program/`: the program file. `npm run build:program` makes it for your own system, with Node.js 25.5 or newer.
+- `program/`: the program file. `npm run build:program` makes it for your own system, with Node.js 24 on Linux, and 25.5 or newer elsewhere.
 - `check.sh`: downloads and starts the program on macOS and Linux.
 
 Two rules matter most. The output never shows a whole secret. Cleaning never makes a tool allow more than before.
